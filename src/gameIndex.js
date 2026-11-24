@@ -1,7 +1,7 @@
 import globals from "./globals.js";
 import {initHTMLelements, initVars} from "./initialize.js";
 import Game from "./Game.js";
-import { BaseURL, BaseURLValue } from "./constants.js";
+import { API_URL } from "./constants.js";
 
 let game
 let gameScreen = document.getElementById("login");
@@ -83,7 +83,7 @@ function showBtnIfOpponentSelected() {
 
 function showStats() {
   const id = localStorage.mongo_id
-  fetch(`http://localhost:4000/getStatsData/${id}`)
+  fetch(`${API_URL}/getStatsData/${id}`)
     .then((response) => response.json())
     .then((data) => {  
           document.body.style.background = 'url(/media/images/background/noticeBoard.png) no-repeat center';
@@ -365,7 +365,7 @@ function getDateMonth(dateString) {
 
 }
 function init(){
-    fetch(`${BaseURL[BaseURLValue]}/test`)
+    fetch(`${API_URL}/test`)
     .then((response) => response.json())
     .then((data) => {        
         

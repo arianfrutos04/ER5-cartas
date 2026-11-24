@@ -333,15 +333,11 @@ export const TimerId = {
     TOOLTIP_TIMER:  2,
 }
 
-export const BaseURL= [
-    "http://localhost:3000",
-    "https://er5-server.onrender.com" 
-]
-
-// 0 for localhost base-url
-// 1 for render base-url
-
-export const BaseURLValue = 0
+// Dirección del servidor del juego. Publicado (https) es el de arianfrutos.dev; abierto por http, en local o
+// desde otro equipo de la red, es el puerto 3000 de ese mismo equipo.
+export const API_URL = location.protocol === "https:"
+    ? "https://er5-cartas-server.arianfrutos.dev"
+    : `http://${location.hostname}:3000`
 
 export const TooltipText = {
     NAME:   ["Name: ", "Izena: "],

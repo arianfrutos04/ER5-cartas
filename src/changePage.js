@@ -1,4 +1,4 @@
-import { BaseURL, BaseURLValue } from "./constants.js";
+import { API_URL } from "./constants.js";
 
 document.getElementById("enterLogin").addEventListener("click", login)
 document.getElementById("goToRegister").addEventListener("click", goToRegister)
@@ -45,7 +45,7 @@ function login(){
         email: document.getElementById("email").value,
         password: document.getElementById("password").value
         };
-    fetch(`${BaseURL[BaseURLValue]}/login`, {
+    fetch(`${API_URL}/login`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -193,7 +193,7 @@ function register(){
         errorBox.style.display = "block";
 
     }else if(user.password === user.password2 && user.username !== "" && user.email !== ""){
-            fetch(`${BaseURL[BaseURLValue]}/register`, {
+            fetch(`${API_URL}/register`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
