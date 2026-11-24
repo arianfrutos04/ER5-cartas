@@ -1,4 +1,4 @@
-import { BoardId, BorderId, CardId, CardImageId, DecksId, ButtonImageId, GameState, GridId, IconsPos, ImageTypes, LanguageId, TurnStates, TurnId, ButtonState, TimerId, PhaseStates, MessageState, MessageType, ButttonsId, Sound, renderState } from "./constants.js";
+import { API_URL, BoardId, BorderId, CardId, CardImageId, DecksId, ButtonImageId, GameState, GridId, IconsPos, ImageTypes, LanguageId, TurnStates, TurnId, ButtonState, TimerId, PhaseStates, MessageState, MessageType, ButttonsId, Sound, renderState } from "./constants.js";
 import Board from "./Board.js";
 import Asset from "./Asset.js";
 import globals from "./globals.js";
@@ -893,7 +893,7 @@ export default class Game {
         }
 
 
-    fetch(`http://localhost:4000/newGame`, {
+    fetch(`${API_URL}/newGame`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
